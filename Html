@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buon Natale, Nonna Melina</title>
+  <style>
+    :root {
+      --rosso: #7a141d;
+      --rosso-scuro: #3c090e;
+      --oro: #f3d28a;
+      --crema: #fff8eb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #a61c28 0%, var(--rosso) 45%, var(--rosso-scuro) 100%);
+      color: var(--crema);
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Neve leggera sullo sfondo */
+    .neve {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(2.5px 2.5px at 90px 140px, rgba(255,255,255,0.85), transparent),
+        radial-gradient(1.5px 1.5px at 180px 70px, rgba(255,255,255,0.7), transparent),
+        radial-gradient(2px 2px at 260px 190px, #fff, transparent);
+      background-size: 300px 240px;
+      animation: nevicata 14s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes nevicata {
+      from { background-position: 0 0, 0 0, 0 0, 0 0; }
+      to   { background-position: 60px 480px, -40px 480px, 80px 480px, -20px 480px; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 920px;
+      background: rgba(20, 7, 9, 0.72);
+      border: 2px solid var(--oro);
+      border-radius: 20px;
+      padding: 24px 20px 28px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .fiocco {
+      font-size: 1.5rem;
+      letter-spacing: 8px;
+      color: var(--oro);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--oro);
+      font-weight: normal;
+      margin-bottom: 6px;
+    }
+
+    .sottotitolo {
+      font-style: italic;
+      color: var(--crema);
+      opacity: 0.92;
+      margin-bottom: 18px;
+      font-size: 1.05rem;
+    }
+
+    .cornice-video {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(243, 210, 138, 0.65);
+      background: #000;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+    }
+
+    .augurio {
+      margin-top: 18px;
+      font-size: 1rem;
+      color: var(--crema);
+    }
+  </style>
+</head>
+<body>
+  <div class="neve" aria-hidden="true"></div>
+
+  <main class="card">
+    <div class="fiocco">✦ 🎄 ✦</div>
+    <h1>Buon Natale, Nonna Melina</h1>
+    <p class="sottotitolo">Un pensiero speciale per te, con tutto il nostro affetto</p>
+
+    <div class="cornice-video">
+      <video controls autoplay muted playsinline loop preload="metadata">
+        <source src="video.mp4" type="video/mp4">
+        Il tuo browser non supporta la riproduzione video.
+      </video>
+    </div>
+
+    <p class="augurio">Che queste feste ti portino serenità, calore e sorrisi.</p>
+  </main>
+</body>
+</html>
